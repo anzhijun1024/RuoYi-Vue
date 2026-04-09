@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
@@ -48,6 +49,16 @@ public class SysOperlogController extends BaseController
         List<SysOperLog> list = operLogService.selectOperLogList(operLog);
         ExcelUtil<SysOperLog> util = new ExcelUtil<SysOperLog>(SysOperLog.class);
         util.exportExcel(response, list, "操作日志");
+    }
+
+    @Log(title = "操作日志", businessType = BusinessType.IMPORT)
+    @PreAuthorize("@ss.hasPermi('monitor:operlog:import')")
+    @PostMapping("/importData")
+    public AjaxResult importData(HttpServletResponse response, MultipartFile file) throws Exception
+    {
+        ExcelUtil<SysOperLog> util = new ExcelUtil<SysOperLog>(SysOperLog.class);
+        List<SysOperLog> operLogList = util.importExcel(file.getInputStream());
+        return toAjax(operLogService.importOperLog(operLogList));
     }
 
     @Log(title = "操作日志", businessType = BusinessType.DELETE)

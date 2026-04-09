@@ -73,4 +73,22 @@ public class SysOperLogServiceImpl implements ISysOperLogService
     {
         operLogMapper.cleanOperLog();
     }
+
+    /**
+     * 导入操作日志
+     *
+     * @param operLogList 操作日志列表
+     * @return 结果
+     */
+    @Override
+    public int importOperLog(List<SysOperLog> operLogList)
+    {
+        int rows = 0;
+        for (SysOperLog operLog : operLogList)
+        {
+            operLogMapper.insertOperlog(operLog);
+            rows++;
+        }
+        return rows;
+    }
 }

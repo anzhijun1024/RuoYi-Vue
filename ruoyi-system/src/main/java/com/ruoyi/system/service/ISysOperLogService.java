@@ -45,4 +45,12 @@ public interface ISysOperLogService
      * 清空操作日志
      */
     public void cleanOperLog();
+
+    /**
+     * 导入操作日志
+     *
+     * @param operLogList 操作日志列表
+     * @return 结果
+     */
+    public int importOperLog(List<SysOperLog> operLogList);
 }
